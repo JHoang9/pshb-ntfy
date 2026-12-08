@@ -35,7 +35,7 @@ def load(path: str = "config.toml") -> Config:
         feed_topic=data["ntfy"]["feed_topic"],
         thumbnail=data["ntfy"]["youtube"]["thumbnail"],
         thumbnail_quality=data["ntfy"]["youtube"]["thumbnail_quality"],
-        log_level=data["debug"]["log_level"].uppercase(),
+        log_level=data["debug"]["log_level"],
         server_log=data["debug"]["server_log"],
         script_log=data["debug"]["script_log"]
     )
