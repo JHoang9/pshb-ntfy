@@ -1,0 +1,43 @@
+[debug]
+# Possible log levels:
+# DEBUG, INFO, WARNING, ERROR, CRITICAL
+log_level = "INFO"
+server_log = "server.log"
+script_log = "script.log"
+
+[database]
+filepath = "./instance/db.db"
+
+[script]
+# Channel directory where any .json files will be scanned for subscriptions
+channel_dir = "./instance/channels/"
+# Default lease seconds for a subscription,
+# will be augmented to ensure no mass subscription requests
+default_lease = 432000
+
+[script.cron]
+# Path to virtual env's python executable
+python_exec_path = ""
+# How often cronjob will refresh to check subscriptions
+refresh_hour_interval = ""
+
+[ntfy]
+log_topic = "log"
+feed_topic = "test"
+
+[ntfy.youtube]
+# May want to disable if experience
+# bot detection test from Google
+thumbnail = true
+
+# Possible options for thumbnail quality:
+# Note: some videos may not have a thumbnail 
+# of certain qualities, especially maxresdefault
+#
+# Option Name:      Dimensions:
+# - maxresdefault   1280x720p
+# - sddefault       640x480p
+# - hqdefault       480x360p
+# - mqdefault       320x180p
+# - default         120x90p
+thumbnail_quality = "sddefault"
