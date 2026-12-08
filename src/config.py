@@ -24,10 +24,16 @@ def load(path: str = "config.toml") -> Config:
     load_dotenv(root_path / ".env")
     with Path(root_path / path).open("rb") as f:
         data = tomllib.load(f)
+
+    db_dir = Path(data["database"]["filepath"])
+    db_dir.parent.mkdir(parents=True, exist_ok=True)
+    channel_dir = Path(data["script"]["channel_dir"])
+    channel_dir.mkdir(parents=True, exist_ok=True)
+
     
     return Config(
-        database_filepath=data["database"]["filepath"],
-        channel_dir=data["script"]["channel_dir"],
+        database_filepath=db_dir,
+        channel_dir=channel_dir,
         default_lease=data["script"]["default_lease"],
         python_path=data["script"]["cron"]["python_exec_path"],
         refresh_interval=data["script"]["cron"]["refresh_hour_interval"],
