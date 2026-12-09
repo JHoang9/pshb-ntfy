@@ -19,7 +19,7 @@ default_lease = 432000
 # Path to virtual env's python executable
 python_exec_path = ""
 # How often cronjob will refresh to check subscriptions
-refresh_hour_interval = ""
+refresh_hour_interval = 24
 
 [ntfy]
 log_topic = "log"
