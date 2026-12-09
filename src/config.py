@@ -30,7 +30,6 @@ def load(path: str = "config.toml") -> Config:
     channel_dir = Path(data["script"]["channel_dir"])
     channel_dir.mkdir(parents=True, exist_ok=True)
 
-    
     return Config(
         database_filepath=db_dir,
         channel_dir=channel_dir,
