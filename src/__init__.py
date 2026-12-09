@@ -7,11 +7,14 @@ import requests
 import logging
 import os
 import time
+from collections import deque
 
 from .database import Database
 from .config import Config
 
 log = logging.getLogger(__name__)
+
+cache = deque(maxlen=15)
 
 def create_app(config: Config) -> FastAPI:
     """
@@ -42,23 +45,26 @@ def create_app(config: Config) -> FastAPI:
                             data=f"Subscribed to {channel_id}")
                 
             return PlainTextResponse(content=challenge, status_code=200)
-        log.error(f"GET request with no challenge: {request}")
+        body = request.body()
+        log.error(f"GET request wit no challenge: {body}")
         return PlainTextResponse(content="Missing hub.challenge", status_code=400)
 
     @app.post("/")
     async def topic_post(request: Request):
         body = await request.body()
         entry = feedparser.parse(body).entries[0]
-        authors = ", ".join([author['name'] for author in entry.authors])
-        message = f"{authors} - {entry.title}"
-        thumbnail = {}
-        if config.thumbnail:
-            thumbnail["Attach"] = (f"https://img.youtube.com/vi/{entry.yt_videoid}/", 
-                                   f"{config.thumbnail_quality}.jpg")
-        feed_url = f"{os.getenv("NTFY_URL")}{config.feed_topic}"
-        log.debug(f"POSTing {message} to {feed_url}")
-        response = await to_thread(requests.post, feed_url, data=message, headers=thumbnail)
-        return response.status_code
+        video_id = entry["yt_videoid"]
+        if not video_id in cache:
+            authors = ", ".join([author['name'] for author in entry.authors])
+            message = f"{authors} - {entry.title}"
+            thumbnail = {}
+            if config.thumbnail:
+                thumbnail = {"Atttach": f"https://img.youtube.com/vi/{entry.yt_videoid}/{config.thumbnail_quality}.jpg"}
+            feed_url = f"{os.getenv("NTFY_URL")}{config.feed_topic}"
+            log.debug(f"POSTing {message} to {feed_url}")
+            response = await to_thread(requests.post, feed_url, data=message, headers=thumbnail)
+            cache.append(video_id)
+            return response.status_code
 
     @app.get("/health")
     def health():
