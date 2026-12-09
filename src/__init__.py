@@ -59,7 +59,7 @@ def create_app(config: Config) -> FastAPI:
             message = f"{authors} - {entry.title}"
             thumbnail = {}
             if config.thumbnail:
-                thumbnail = {"Atttach": f"https://img.youtube.com/vi/{entry.yt_videoid}/{config.thumbnail_quality}.jpg"}
+                thumbnail = {"Attach": f"https://img.youtube.com/vi/{entry.yt_videoid}/{config.thumbnail_quality}.jpg"}
             feed_url = f"{os.getenv("NTFY_URL")}{config.feed_topic}"
             log.debug(f"POSTing {message} to {feed_url}")
             response = await to_thread(requests.post, feed_url, data=message, headers=thumbnail)
