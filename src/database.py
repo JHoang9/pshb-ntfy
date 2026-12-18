@@ -29,8 +29,9 @@ class Database:
         """
         Adds given channel_id, given nick name, and given channel's filepath to database of channels
         """
-        query = """INSERT OR UPDATE INTO channels(id, name, filepath) VALUES (?,?,?)"""
-        self._exec_comm(query, (channel_id,name, filepath))
+        query = """INSERT INTO channels(id, name, filepath) VALUES (?,?,?)
+            ON CONFLICT (id) DO UPDATE SET filepath=excluded.filepath"""
+        self._exec_comm(query, (channel_id, name, filepath))
         log.debug("Added %s with channel id: %s from file: %s", name, channel_id, filepath)
 
     def remove_channel(self, channel_id: str) -> None:
