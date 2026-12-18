@@ -63,7 +63,8 @@ if server_health.status_code == 200:
                     subscribe(channel_id, lease)
                     log.info("Subscribe request sent for %s for %ss", name, lease)
                     time.sleep(random.randint(1,10)/10)
-                associated_channels.remove(channel_id)
+                else:
+                    associated_channels.remove(channel_id)
             for missing_id in associated_channels:
                 unsubscribe(missing_id)
             db.update_file_hash(filename, current_sha256)
