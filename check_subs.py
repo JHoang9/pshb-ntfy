@@ -83,7 +83,7 @@ if server_health.status_code == 200:
 
 if config.cron:
     cron = CronTab(user=True)
-    if not list(cron.find_comment("PubSubHubbub Subscription Script")):
+    if not list(cron.find_comment(config.cronjob_comment)):
         job = cron.new(command=config.cronjob, comment=config.cronjob_comment)
         job.hour.every(config.refresh_interval)
         cron.write()
