@@ -116,7 +116,7 @@ fastapi dev main.py
 
 ## Maintaining Subscriptions
 
-Sending new and or renewing subscriptions is done through the acompanying script. The script can be run from the project directory:
+Sending new and or renewing subscriptions is done through the accompanying script. The script can be run from the project directory:
 
 ```bash
 # Linux/macOS
