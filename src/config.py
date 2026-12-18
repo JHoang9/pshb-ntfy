@@ -13,6 +13,7 @@ class Config:
     database_filepath: Path
     channel_dir: Path
     default_lease: int
+    cron: bool
     cronjob: str
     cronjob_comment: str
     refresh_interval: int
@@ -49,6 +50,7 @@ def load(path: str = "config.toml") -> Config:
         database_filepath=db_dir,
         channel_dir=channel_dir,
         default_lease=data["script"]["default_lease"],
+        cron=data["script"]["cron"]["enabled"],
         cronjob=data["script"]["cron"]["cronjob_command"],
         cronjob_comment=data["script"]["cron"]["cronjob_comment"],
         refresh_interval=data["script"]["cron"]["refresh_hour_interval"],

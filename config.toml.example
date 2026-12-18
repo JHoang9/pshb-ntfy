@@ -2,8 +2,10 @@
 # Possible log levels:
 # DEBUG, INFO, WARNING, ERROR, CRITICAL
 log_level = "INFO"
-server_log = "server.log"
-script_log = "script.log"
+# Enable uvicorn/fastapi connection logs
+log_webserver = true
+server_log_file = "server.log"
+script_log_file = "script.log"
 
 [database]
 filepath = "./instance/db.db"
@@ -16,8 +18,10 @@ channel_dir = "./instance/channels/"
 default_lease = 432000
 
 [script.cron]
-# Path to virtual env's python executable
-python_exec_path = ""
+enabled = false
+# What the cronjob runs (/path/to/env/python3 /path/to/script/check_subs.py)
+cronjob_command = ""
+cronjob_comment = "PubSubHubbub Subscription Script"
 # How often cronjob will refresh to check subscriptions
 refresh_hour_interval = 24
 
@@ -31,7 +35,7 @@ feed_topic = "test"
 thumbnail = true
 
 # Possible options for thumbnail quality:
-# Note: some videos may not have a thumbnail 
+# Note: some videos may not have a thumbnail
 # of certain qualities, especially maxresdefault
 #
 # Option Name:      Dimensions:
